@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07080d" />
+    <meta
+      name="description"
+      content="Signal Garden is a deterministic generative-art studio. Grow luminous gardens from a seed, remix them, share a link, and export high-resolution PNGs."
+    />
+    <meta property="og:title" content="Signal Garden" />
+    <meta
+      property="og:description"
+      content="A deterministic generative-art studio that runs entirely in your browser."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Signal Garden — generative art studio</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#controls">Skip to studio controls</a>
+
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 54 C30 44 34 36 32 26" class="brand-stem" />
+            <path d="M32 40 C24 38 20 32 20 28 C26 28 31 32 32 40Z" class="brand-leaf" />
+            <circle cx="32" cy="22" r="5" class="brand-core" />
+            <circle cx="32" cy="22" r="11" class="brand-ring" />
+            <circle cx="32" cy="22" r="17" class="brand-ring brand-ring--outer" />
+          </svg>
+          <div>
+            <h1 class="brand-title">Signal Garden</h1>
+            <p class="brand-tagline">Deterministic generative art studio</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn--ghost" id="about-open" aria-haspopup="dialog" aria-keyshortcuts="?">
+          About
+        </button>
+      </header>
+
+      <main class="stage" id="stage">
+        <div class="canvas-wrap" id="canvas-wrap">
+          <div class="frame" id="frame">
+            <canvas id="art" role="img" aria-label="Generative artwork"></canvas>
+          </div>
+
+          <section class="hint" id="onboarding" aria-labelledby="onboarding-title" hidden>
+            <h2 class="hint-title" id="onboarding-title">Welcome to the garden</h2>
+            <p>
+              Every artwork grows from a <strong>seed</strong>. Press <kbd>R</kbd> for a new one,
+              <kbd>M</kbd> to remix, or shape it with the controls. Share the link and anyone sees
+              the exact same piece.
+            </p>
+            <button type="button" class="btn btn--small" id="onboarding-dismiss">Got it</button>
+          </section>
+        </div>
+
+        <div class="stage-bar">
+          <p class="caption" id="caption" aria-live="off"></p>
+          <div class="toolbar" role="toolbar" aria-label="Artwork actions">
+            <button type="button" class="btn" id="action-seed" aria-keyshortcuts="R" title="New seed (R)">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/><circle cx="12" cy="12" r="1.3"/></svg>
+              <span>New seed</span>
+            </button>
+            <button type="button" class="btn" id="action-remix" aria-keyshortcuts="M" title="Remix (M)">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h3.5c4 0 5 10 9 10H20M4 17h3.5c1.6 0 2.7-1.6 3.6-3.4M14 9.4C14.9 8 15.9 7 17 7h3M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/></svg>
+              <span>Remix</span>
+            </button>
+            <button type="button" class="btn" id="action-link" aria-keyshortcuts="L" title="Copy share link (L)">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+              <span>Copy link</span>
+            </button>
+            <button type="button" class="btn btn--primary" id="action-export" aria-keyshortcuts="E" title="Export PNG (E)">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>
+              <span>Export PNG</span>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="panel" id="controls" aria-label="Studio controls" tabindex="-1"></aside>
+    </div>
+
+    <dialog class="about" id="about" aria-labelledby="about-title">
+      <div class="about-inner">
+        <header class="about-head">
+          <h2 id="about-title">About Signal Garden</h2>
+          <button type="button" class="icon-btn" id="about-close" aria-label="Close about panel">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </header>
+        <p>
+          Signal Garden grows luminous, flower-like structures through a seeded flow field. It is
+          <strong>deterministic</strong>: the same seed and settings always reproduce the exact same
+          artwork, so a link is all you need to share a piece.
+        </p>
+        <p>
+          Everything runs locally in your browser with Canvas&nbsp;2D — no backend, no accounts, no
+          API keys, and no external assets.
+        </p>
+        <p class="about-built">
+          <span class="about-badge">Built with Claude Code</span>
+          This project was designed, implemented, tested and documented with
+          <a href="https://claude.com/claude-code" target="_blank" rel="noopener noreferrer">Claude Code</a>,
+          Anthropic's agentic coding tool.
+        </p>
+        <h3>Keyboard shortcuts</h3>
+        <dl class="shortcuts">
+          <div><dt><kbd>R</kbd></dt><dd>New seed</dd></div>
+          <div><dt><kbd>M</kbd></dt><dd>Remix settings</dd></div>
+          <div><dt><kbd>E</kbd></dt><dd>Export PNG</dd></div>
+          <div><dt><kbd>L</kbd></dt><dd>Copy share link</dd></div>
+          <div><dt><kbd>1</kbd>–<kbd>7</kbd></dt><dd>Choose a preset</dd></div>
+          <div><dt><kbd>?</kbd></dt><dd>Open this panel</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd>Close dialogs</dd></div>
+        </dl>
+        <p class="about-meta">
+          Version <span id="app-version"></span> · MIT licensed ·
+          <a href="https://github.com/AaronGrace978/signal-garden" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+        </p>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div class="visually-hidden" id="announcer" aria-live="polite" aria-atomic="true"></div>
+
+    <noscript><p class="noscript">Signal Garden needs JavaScript to grow its artwork.</p></noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
